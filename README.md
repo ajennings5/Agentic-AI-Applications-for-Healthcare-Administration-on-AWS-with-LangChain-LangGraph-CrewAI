@@ -45,8 +45,8 @@ An end-to-end multi-framework implementation deployed in **Amazon SageMaker Stud
 ### 📫 Connect With Me
 
 * **GitHub:** [github.com/your-username](https://github.com/your-username)
-* **LinkedIn: [linkedin.com/in/your-profile]
-**Portfolio / Email:** your.email@example.com
+* **LinkedIn:** [linkedin.com/in/your-profile]
+* **Portfolio / Email:** your.email@example.com
 
 
 
