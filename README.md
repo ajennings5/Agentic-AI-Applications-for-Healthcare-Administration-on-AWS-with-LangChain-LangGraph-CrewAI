@@ -1,7 +1,7 @@
 # Agentic-AI-Applications-for-Healthcare-Administration-on-AWS-with-LangChain-LangGraph-CrewAI
 Create SageMaker execution role access to Amazon Bedrock and set up SageMaker Studio. Work through six notebooks: LangChain chains and agents, memory management, RAG pipeline over Medicare &amp; You handbook, LangGraph state machines, CrewAI agent teams, and framework comparison
 
-# Hi there, I'm Anthony Jennings ?
+Hi there, I'm Anthony Jennings 👋
 
 ### Cloud & Agentic AI Engineer | AWS • Amazon Bedrock • LangGraph • RAG Systems
 
@@ -9,7 +9,7 @@ I architect and build stateful, auditable agentic AI workflows on AWS—speciali
 
 ---
 
-### ? Featured Project: Agentic AI for Healthcare Administration on AWS
+### 🚀 Featured Project: Agentic AI for Healthcare Administration on AWS
 
 An end-to-end multi-framework implementation deployed in **Amazon SageMaker Studio** (`us-east-1`) powered by **Amazon Nova Pro** (`amazon.nova-pro-v1:0`) and **Amazon Titan Text Embeddings V2** (`amazon.titan-embed-text-v2:0`) on **Amazon Bedrock**[cite: 1].
 
@@ -22,7 +22,7 @@ An end-to-end multi-framework implementation deployed in **Amazon SageMaker Stud
 
 ---
 
-### ?￯ﾸﾏ Tech Stack & Cloud Ecosystem
+### 🛠️ Tech Stack & Cloud Ecosystem
 
 | Category | Technologies |
 | :--- | :--- |
@@ -34,7 +34,7 @@ An end-to-end multi-framework implementation deployed in **Amazon SageMaker Stud
 
 ---
 
-### ? Framework Engineering Principles
+### 📊 Framework Engineering Principles
 
 * **LangChain** for linear model composition and deterministic tool execution[cite: 7].
 * **LangGraph** for regulated workflows requiring conditional branching, structural scope guardrails, retries, and replayable audit state[cite: 5, 7].
@@ -42,11 +42,61 @@ An end-to-end multi-framework implementation deployed in **Amazon SageMaker Stud
 
 ---
 
-### ? Connect With Me
+### 📫 Connect With Me
 
 * **GitHub:** [github.com/your-username](https://github.com/your-username)
 * **LinkedIn:** [linkedin.com/in/your-profile](https://www.linkedin.com/in/your-profile)
-* **Portfolio / Email:** your.email@example.com
+**Portfolio / Email:** your.email@example.com
+
+
+### 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    User([Member / Compliance Reviewer]) --> SageMaker[Amazon SageMaker Studio\nJupyterLab • Python agentic-lab]
+
+    subgraph Orchestration["Agentic Orchestration Stack"]
+        direction TB
+        CrewAI["CrewAI Multi-Agent Layer\n(Writer, Reviewer, Pydantic LaunchVerdict)"]
+        LangGraph["LangGraph State Machine\n(Conditional Routing, Structural Guardrails, Time-Travel)"]
+        LangChain["LangChain Core & LCEL\n(Prompts, Custom @tools, Parsers)"]
+        CrewAI --> LangGraph --> LangChain
+    end
+
+    SageMaker --> Orchestration
+
+    subgraph Guardrails["Routing & Control Flow"]
+        Router{Clinical Scope\nClassifier}
+        Escalation[Fixed Clinical Escalation\nZero LLM Call]
+        Loop[Compliance Check & Revise Loop\nMax Recursion Limit]
+    end
+
+    LangGraph --> Router
+    Router -- "Clinical / Out-of-Scope" --> Escalation
+    Router -- "Benefits / Admin Query" --> Loop
+
+    subgraph AWS_Bedrock["Amazon Bedrock (us-east-1)"]
+        NovaPro["amazon.nova-pro-v1:0\n(Reasoning & Generation)"]
+        TitanEmbed["amazon.titan-embed-text-v2:0\n(Vector Embeddings)"]
+    end
+
+    subgraph Storage["Persistence & Knowledge Layer"]
+        SQLite[(SQLite Checkpointer\nmemory.db • Thread Isolation)]
+        Chroma[(ChromaDB Vector Store\nBenefits Handbook + Page Citations)]
+    end
+
+    Orchestration <--> NovaPro
+    LangChain <--> TitanEmbed
+    LangGraph <--> SQLite
+    LangChain <--> Chroma
+    TitanEmbed --> Chroma
+
+
+--- ### 3. Details to Refine & Personalize Your Profile To tailor this further for your exact target audience, share any of the following details you'd like included: 1. **Target Role / Headline:** Are you positioning this profile primarily for **Cloud / AI Solutions Architect**, **Generative AI Engineer**, or **MLOps / Cloud Engineer** roles? 2. **Additional Projects to Highlight:** Would you like to showcase your **AWS Serverless GenAI Chatbot** (API Gateway, Lambda, Bedrock) or your **Bedrock AgentCore MCP Gateway** alongside this healthcare lab? 3. **Links & Badges:** What are your exact **GitHub username**, **LinkedIn URL**, and any **AWS Certifications** (such as AWS Certified Solutions Architect or AI Practitioner) you want displayed as badges? 
+
+
+
+
 
 
        
