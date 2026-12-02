@@ -47,50 +47,10 @@ An end-to-end multi-framework implementation deployed in **Amazon SageMaker Stud
 * **GitHub:** [github.com/your-username](https://github.com/your-username)
 * **LinkedIn:** [linkedin.com/in/your-profile](https://www.linkedin.com/in/your-profile)
 * **Portfolio / Email:** your.email@example.com
-2. Architecture Diagram (GitHub-Native Mermaid)
-Paste this block directly into your README.md (for example, right under the Featured Project section). GitHub natively renders mermaid code fences as interactive vector diagrams:
-Markdown
-### ?￯ﾸﾏ System Architecture
 
-```mermaid
-flowchart TD
-    User([Member / Compliance Reviewer]) --> SageMaker[Amazon SageMaker Studio\nJupyterLab • Python agentic-lab]
 
-    subgraph Orchestration["Agentic Orchestration Stack"]
-        direction TB
-        CrewAI["CrewAI Multi-Agent Layer\n(Writer, Reviewer, Pydantic LaunchVerdict)"]
-        LangGraph["LangGraph State Machine\n(Conditional Routing, Structural Guardrails, Time-Travel)"]
-        LangChain["LangChain Core & LCEL\n(Prompts, Custom @tools, Parsers)"]
-        CrewAI --> LangGraph --> LangChain
-    end
+       
 
-    SageMaker --> Orchestration
-
-    subgraph Guardrails["Routing & Control Flow"]
-        Router{Clinical Scope\nClassifier}
-        Escalation[Fixed Clinical Escalation\nZero LLM Call]
-        Loop[Compliance Check & Revise Loop\nMax Recursion Limit]
-    end
-
-    LangGraph --> Router
-    Router -- "Clinical / Out-of-Scope" --> Escalation
-    Router -- "Benefits / Admin Query" --> Loop
-
-    subgraph AWS_Bedrock["Amazon Bedrock (us-east-1)"]
-        NovaPro["amazon.nova-pro-v1:0\n(Reasoning & Generation)"]
-        TitanEmbed["amazon.titan-embed-text-v2:0\n(Vector Embeddings)"]
-    end
-
-    subgraph Storage["Persistence & Knowledge Layer"]
-        SQLite[(SQLite Checkpointer\nmemory.db • Thread Isolation)]
-        Chroma[(ChromaDB Vector Store\nBenefits Handbook + Page Citations)]
-    end
-
-    Orchestration <--> NovaPro
-    LangChain <--> TitanEmbed
-    LangGraph <--> SQLite
-    LangChain <--> Chroma
-    TitanEmbed --> Chroma
-
+    
 ---
 
