@@ -45,55 +45,15 @@ An end-to-end multi-framework implementation deployed in **Amazon SageMaker Stud
 ### 📫 Connect With Me
 
 * **GitHub:** [github.com/your-username](https://github.com/your-username)
-* **LinkedIn:** [linkedin.com/in/your-profile](https://www.linkedin.com/in/your-profile)
+* **LinkedIn:** [linkedin.com/in/your-profile]
 **Portfolio / Email:** your.email@example.com
 
 
-### 🏗️ System Architecture
-
-```mermaid
-flowchart TD
-    User([Member / Compliance Reviewer]) --> SageMaker[Amazon SageMaker Studio\nJupyterLab • Python agentic-lab]
-
-    subgraph Orchestration["Agentic Orchestration Stack"]
-        direction TB
-        CrewAI["CrewAI Multi-Agent Layer\n(Writer, Reviewer, Pydantic LaunchVerdict)"]
-        LangGraph["LangGraph State Machine\n(Conditional Routing, Structural Guardrails, Time-Travel)"]
-        LangChain["LangChain Core & LCEL\n(Prompts, Custom @tools, Parsers)"]
-        CrewAI --> LangGraph --> LangChain
-    end
-
-    SageMaker --> Orchestration
-
-    subgraph Guardrails["Routing & Control Flow"]
-        Router{Clinical Scope\nClassifier}
-        Escalation[Fixed Clinical Escalation\nZero LLM Call]
-        Loop[Compliance Check & Revise Loop\nMax Recursion Limit]
-    end
-
-    LangGraph --> Router
-    Router -- "Clinical / Out-of-Scope" --> Escalation
-    Router -- "Benefits / Admin Query" --> Loop
-
-    subgraph AWS_Bedrock["Amazon Bedrock (us-east-1)"]
-        NovaPro["amazon.nova-pro-v1:0\n(Reasoning & Generation)"]
-        TitanEmbed["amazon.titan-embed-text-v2:0\n(Vector Embeddings)"]
-    end
-
-    subgraph Storage["Persistence & Knowledge Layer"]
-        SQLite[(SQLite Checkpointer\nmemory.db • Thread Isolation)]
-        Chroma[(ChromaDB Vector Store\nBenefits Handbook + Page Citations)]
-    end
-
-    Orchestration <--> NovaPro
-    LangChain <--> TitanEmbed
-    LangGraph <--> SQLite
-    LangChain <--> Chroma
-    TitanEmbed --> Chroma
 
 
---- ### 3. Details to Refine & Personalize Your Profile To tailor this further for your exact target audience, share any of the following details you'd like included: 1. **Target Role / Headline:** Are you positioning this profile primarily for **Cloud / AI Solutions Architect**, **Generative AI Engineer**, or **MLOps / Cloud Engineer** roles? 2. **Additional Projects to Highlight:** Would you like to showcase your **AWS Serverless GenAI Chatbot** (API Gateway, Lambda, Bedrock) or your **Bedrock AgentCore MCP Gateway** alongside this healthcare lab? 3. **Links & Badges:** What are your exact **GitHub username**, **LinkedIn URL**, and any **AWS Certifications** (such as AWS Certified Solutions Architect or AI Practitioner) you want displayed as badges? 
-
+    
+    
+   
 
 
 
