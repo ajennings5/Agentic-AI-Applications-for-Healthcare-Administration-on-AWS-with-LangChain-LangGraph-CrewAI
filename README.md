@@ -7,47 +7,54 @@ Hi there, I'm Anthony Jennings 👋
 
 I architect and build stateful, auditable agentic AI workflows on AWS—specializing in regulated domains like healthcare administration where deterministic guardrails, retrieval accuracy, and compliance audit trails are non-negotiable.
 
-stateDiagram-v2
-    [*] --> InputState : Member / Admin Query\n(Thread ID attached)
-    
-    state "Checkpoint: Pre-Classify" as CP1
-    InputState --> CP1
-    CP1 --> ClassifyNode : classify_intent()
+flowchart TD
+    User(["Member / Compliance Reviewer"]) --> SageMaker
 
-    state ClassifyDecision <<choice>>
-    ClassifyNode --> ClassifyDecision : Conditional Edge\n(route_by_scope)
+    subgraph AWS_Cloud ["AWS Cloud (us-east-1)"]
+        subgraph Compute ["Amazon SageMaker AI"]
+            SageMaker["SageMaker Studio JupyterLab<br/>(ml.t3.medium • 20 GB Storage)<br/>Kernel: Python (agentic-lab)"]
+        end
 
-    ClassifyDecision --> ClinicalEscalation : Clinical / Medical Advice\n(Out of Scope)
-    ClinicalEscalation --> [*] : Fixed Escalation Response\n(Zero LLM Call)
+        IAM["AWS IAM Execution Role<br/>(AmazonBedrockFullAccess)"] -.->|Authenticates & Authorizes| SageMaker
+        IAM -.->|Grants Access| AWS_Bedrock
 
-    ClassifyDecision --> AgentReasoning : Benefits / Admin / Notice Query
-    
-    state "Checkpoint: Pre-Agent" as CP2
-    AgentReasoning --> CP2 : Invoke amazon.nova-pro-v1:0\n(add_messages reducer)
+        subgraph Orchestration ["Agentic Orchestration Stack"]
+            LangChain["LangChain Core & LCEL<br/>(Prompts, @tools: Part B Penalty & Coverage, Parsers)"]
+            LangGraph["LangGraph State Machine<br/>(NoticeState, Conditional Routing, Time-Travel)"]
+            CrewAI["CrewAI Multi-Agent Layer<br/>(Writer, Privacy & Compliance Reviewer, LaunchVerdict)"]
+            
+            LangChain <--> LangGraph
+            LangGraph <--> CrewAI
+        end
 
-    state ToolDecision <<choice>>
-    CP2 --> ToolDecision : Check tool_calls & recursion_limit <= 4
+        SageMaker --> Orchestration
 
-    ToolDecision --> ExecuteTools : tool_calls present
-    state ExecuteTools {
-        [*] --> FanOut
-        FanOut --> CoverageTool : check_service_coverage
-        FanOut --> PenaltyTool : calculate_part_b_late_penalty
-        FanOut --> RAGTool : retrieve_handbook_chunks
-        CoverageTool --> FanIn
-        PenaltyTool --> FanIn
-        RAGTool --> FanIn
-        FanIn --> [*]
-    }
-    ExecuteTools --> AgentReasoning : Append ToolMessages\n(Loop back)
+        subgraph Guardrails ["Routing & Control Flow"]
+            Router{"Clinical Scope<br/>Classifier"}
+            Escalation["Fixed Clinical Escalation<br/>(Zero LLM Call)"]
+            Loop["Compliance Check & Revise Loop<br/>(Max Recursion Limit = 4)"]
+        end
 
-    ToolDecision --> RespondNode : No tool_calls\n(Final synthesis ready)
-    ToolDecision --> RunawayGuard : Recursion limit (4) reached
-    RunawayGuard --> [*] : Graceful Termination
+        LangGraph --> Router
+        Router -- "Clinical / Out-of-Scope" --> Escalation
+        Router -- "Benefits / Admin Query" --> Loop
 
-    state "Checkpoint: Pre-Respond (Time-Travel Replay Target)" as CP3
-    RespondNode --> CP3 : Format NoticeState / Final Reply
-    CP3 --> [*] : Persist to SQLite (memory.db)
+        subgraph AWS_Bedrock ["Amazon Bedrock (us-east-1)"]
+            NovaPro["amazon.nova-pro-v1:0<br/>(Reasoning, Generation & CrewAI LLM)"]
+            TitanEmbed["amazon.titan-embed-text-v2:0<br/>(Document Chunk Vector Embeddings)"]
+        end
+
+        subgraph Storage ["Persistence & Knowledge Layer"]
+            SQLite[("SQLite Checkpointer<br/>(memory.db • Thread Isolation & Replay)")]
+            Chroma[("ChromaDB Vector Store<br/>(Benefits Handbook + Page Citations)")]
+        end
+
+        Orchestration <--> NovaPro
+        LangChain <--> TitanEmbed
+        TitanEmbed -->|Indexes Chunks| Chroma
+        LangGraph <--> SQLite
+        LangChain <--> Chroma
+    end
 
 ### 🚀 Featured Project: Agentic AI for Healthcare Administration on AWS
 
