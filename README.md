@@ -7,12 +7,7 @@ Hi there, I'm Anthony Jennings 👋
 
 I architect and build stateful, auditable agentic AI workflows on AWS—specializing in regulated domains like healthcare administration where deterministic guardrails, retrieval accuracy, and compliance audit trails are non-negotiable.
 
----
-```mermaid
-flowchart TD
-    User([Member / Compliance Reviewer]) --> SageMaker[Amazon SageMaker Studio\nJupyterLab • Python agentic-lab]
-
-    subgraph Orchestration["Agentic Orchestration Stack"]
+ subgraph Orchestration["Agentic Orchestration Stack"]
         direction TB
         CrewAI["CrewAI Multi-Agent Layer\n(Writer, Reviewer, Pydantic LaunchVerdict)"]
         LangGraph["LangGraph State Machine\n(Conditional Routing, Structural Guardrails, Time-Travel)"]
@@ -39,6 +34,7 @@ flowchart TD
 
     subgraph Storage["Persistence & Knowledge Layer"]
         SQLite[(SQLite Checkpointer\nmemory.db • Thread Isolation)]
+        Chroma[(ChromaDB Vector Store\nBenefits Handbook + Page Citations)]
     end
 
     Orchestration <--> NovaPro
@@ -46,8 +42,6 @@ flowchart TD
     LangGraph <--> SQLite
     LangChain <--> Chroma
     TitanEmbed --> Chroma
-
----
 
 ### 🚀 Featured Project: Agentic AI for Healthcare Administration on AWS
 
