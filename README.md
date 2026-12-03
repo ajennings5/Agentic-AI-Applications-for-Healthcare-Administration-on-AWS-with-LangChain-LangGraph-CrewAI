@@ -7,41 +7,47 @@ Hi there, I'm Anthony Jennings 👋
 
 I architect and build stateful, auditable agentic AI workflows on AWS—specializing in regulated domains like healthcare administration where deterministic guardrails, retrieval accuracy, and compliance audit trails are non-negotiable.
 
- subgraph Orchestration["Agentic Orchestration Stack"]
-        direction TB
-        CrewAI["CrewAI Multi-Agent Layer\n(Writer, Reviewer, Pydantic LaunchVerdict)"]
-        LangGraph["LangGraph State Machine\n(Conditional Routing, Structural Guardrails, Time-Travel)"]
-        LangChain["LangChain Core & LCEL\n(Prompts, Custom @tools, Parsers)"]
-        CrewAI --> LangGraph --> LangChain
-    end
+stateDiagram-v2
+    [*] --> InputState : Member / Admin Query\n(Thread ID attached)
+    
+    state "Checkpoint: Pre-Classify" as CP1
+    InputState --> CP1
+    CP1 --> ClassifyNode : classify_intent()
 
-    SageMaker --> Orchestration
+    state ClassifyDecision <<choice>>
+    ClassifyNode --> ClassifyDecision : Conditional Edge\n(route_by_scope)
 
-    subgraph Guardrails["Routing & Control Flow"]
-        Router{Clinical Scope\nClassifier}
-        Escalation[Fixed Clinical Escalation\nZero LLM Call]
-        Loop[Compliance Check & Revise Loop\nMax Recursion Limit]
-    end
+    ClassifyDecision --> ClinicalEscalation : Clinical / Medical Advice\n(Out of Scope)
+    ClinicalEscalation --> [*] : Fixed Escalation Response\n(Zero LLM Call)
 
-    LangGraph --> Router
-    Router -- "Clinical / Out-of-Scope" --> Escalation
-    Router -- "Benefits / Admin Query" --> Loop
+    ClassifyDecision --> AgentReasoning : Benefits / Admin / Notice Query
+    
+    state "Checkpoint: Pre-Agent" as CP2
+    AgentReasoning --> CP2 : Invoke amazon.nova-pro-v1:0\n(add_messages reducer)
 
-    subgraph AWS_Bedrock["Amazon Bedrock (us-east-1)"]
-        NovaPro["amazon.nova-pro-v1:0\n(Reasoning & Generation)"]
-        TitanEmbed["amazon.titan-embed-text-v2:0\n(Vector Embeddings)"]
-    end
+    state ToolDecision <<choice>>
+    CP2 --> ToolDecision : Check tool_calls & recursion_limit <= 4
 
-    subgraph Storage["Persistence & Knowledge Layer"]
-        SQLite[(SQLite Checkpointer\nmemory.db • Thread Isolation)]
-        Chroma[(ChromaDB Vector Store\nBenefits Handbook + Page Citations)]
-    end
+    ToolDecision --> ExecuteTools : tool_calls present
+    state ExecuteTools {
+        [*] --> FanOut
+        FanOut --> CoverageTool : check_service_coverage
+        FanOut --> PenaltyTool : calculate_part_b_late_penalty
+        FanOut --> RAGTool : retrieve_handbook_chunks
+        CoverageTool --> FanIn
+        PenaltyTool --> FanIn
+        RAGTool --> FanIn
+        FanIn --> [*]
+    }
+    ExecuteTools --> AgentReasoning : Append ToolMessages\n(Loop back)
 
-    Orchestration <--> NovaPro
-    LangChain <--> TitanEmbed
-    LangGraph <--> SQLite
-    LangChain <--> Chroma
-    TitanEmbed --> Chroma
+    ToolDecision --> RespondNode : No tool_calls\n(Final synthesis ready)
+    ToolDecision --> RunawayGuard : Recursion limit (4) reached
+    RunawayGuard --> [*] : Graceful Termination
+
+    state "Checkpoint: Pre-Respond (Time-Travel Replay Target)" as CP3
+    RespondNode --> CP3 : Format NoticeState / Final Reply
+    CP3 --> [*] : Persist to SQLite (memory.db)
 
 ### 🚀 Featured Project: Agentic AI for Healthcare Administration on AWS
 
