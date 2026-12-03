@@ -6,7 +6,7 @@ Hi there, I'm Anthony Jennings 👋
 ### Cloud & Agentic AI Engineer | AWS • Amazon Bedrock • LangGraph • RAG Systems
 
 I architect and build stateful, auditable agentic AI workflows on AWS—specializing in regulated domains like healthcare administration where deterministic guardrails, retrieval accuracy, and compliance audit trails are non-negotiable.
-
+```mermaid
 flowchart TD
     User(["Member / Compliance Reviewer"]) --> SageMaker
 
@@ -55,7 +55,7 @@ flowchart TD
         LangGraph <--> SQLite
         LangChain <--> Chroma
     end
-
+```
 ### 🚀 Featured Project: Agentic AI for Healthcare Administration on AWS
 
 An end-to-end multi-framework implementation deployed in **Amazon SageMaker Studio** (`us-east-1`) powered by **Amazon Nova Pro** (`amazon.nova-pro-v1:0`) and **Amazon Titan Text Embeddings V2** (`amazon.titan-embed-text-v2:0`) on **Amazon Bedrock**[cite: 1].
