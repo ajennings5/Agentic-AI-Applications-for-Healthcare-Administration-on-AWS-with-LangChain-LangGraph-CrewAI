@@ -39,7 +39,6 @@ flowchart TD
 
     subgraph Storage["Persistence & Knowledge Layer"]
         SQLite[(SQLite Checkpointer\nmemory.db • Thread Isolation)]
-        Chroma[(ChromaDB Vector Store\nBenefits Handbook + Page Citations)]
     end
 
     Orchestration <--> NovaPro
