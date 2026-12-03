@@ -46,7 +46,7 @@ An end-to-end multi-framework implementation deployed in **Amazon SageMaker Stud
 * **LinkedIn:** [linkedin.com/in/your-profile]
 * **Portfolio / Email:** your.email@example.com
 
-https://mermaid.ai/app/projects/a89eef0c-1cde-4134-8e35-3597afa34b62/diagrams/97fe4635-6fa1-4de1-8ea2-2a92a1c2d036/share/invite/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkb2N1bWVudElEIjoiOTdmZTQ2MzUtNmZhMS00ZGUxLThlYTItMmE5MmExYzJkMDM2IiwiYWNjZXNzIjoiRWRpdCIsInB1cnBvc2UiOiJzaGFyZS1pbnZpdGUiLCJpYXQiOjE3OTYyNTg0MzYsImV4cCI6MTc5ODg1MDQzNn0.ulKZPk9PoabzhdzQNT8kUdkjPjN56Oi9MEFR_6kdzIo?entryPoint=share-modal
+
     
 
    
